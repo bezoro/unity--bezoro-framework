@@ -32,3 +32,12 @@ Adapted from [Canvas Auto Framing PR 24](https://github.com/bezoro/unity--canvas
 - Require complete, nonempty, distinct passing NUnit cases with no failures, skips or inconclusive results. Compare execution with independent native discovery, including every parameterized case, and source-method coverage. A passing subset, static parse or standalone C# compilation cannot establish full native Unity acceptance. Record actual discovered inventories rather than inventing test counts.
 - Check Unity account secrets before activation, never print credentials, and sanitize logs and reports before upload. Require positive Personal return evidence from the final return scope; a green process exit alone is insufficient. The Actions-history interlock must stop subsequent activation after an uncertain return until cleanup is confirmed or the owner explicitly records recovery for the exact blocked run and attempt.
 - Do not cache licenses, preferences, reports or user homes. This initial validation uses a cold Library and retains source identity and sanitized native evidence for three days. Do not publish a release or claim native acceptance without the matching reports and confirmed return.
+
+## Choosing shared Unity work
+
+Use these priorities for planning. Follow the current task and existing validation and compatibility rules.
+
+- Identify the consuming workflow, the Unity-specific failure or repeated work, and a way to reproduce it. Compare the smallest project-local fix with the cost of changing a shared package, migrating serialized assets and updating consumer pins.
+- Share reusable Unity behavior such as scene cancellation, lifecycle cleanup and editor utilities. Keep portable rules in the C# framework. Keep campaign content, art direction, scene composition and bespoke interactions in the game.
+- Example: a scene load that finishes after cancellation and leaves an input handler subscribed merits a minimal lifecycle regression here. The animation for a particular victory screen stays in the consumer.
+- Prefer fixes that unblock real projects or protect existing integrations. Defer speculative systems, generalized inspectors and dependency churn without a concrete benefit. Describe the expected improvement in the consuming project and distinguish package validation from consumer verification.
