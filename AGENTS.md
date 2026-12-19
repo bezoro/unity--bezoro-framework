@@ -35,9 +35,8 @@ Adapted from [Canvas Auto Framing PR 24](https://github.com/bezoro/unity--canvas
 
 ## Choosing shared Unity work
 
-Use these priorities for planning. Follow the current task and existing validation and compatibility rules.
+This package is a reusable foundation for future Unity games. A workflow the maintainer expects to use again can justify building a utility before any current game needs it. A second consumer, an existing bug or external demand is optional.
 
-- Identify the consuming workflow, the Unity-specific failure or repeated work, and a way to reproduce it. Compare the smallest project-local fix with the cost of changing a shared package, migrating serialized assets and updating consumer pins.
-- Share reusable Unity behavior such as scene cancellation, lifecycle cleanup and editor utilities. Keep portable rules in the C# framework. Keep campaign content, art direction, scene composition and bespoke interactions in the game.
-- Example: a scene load that finishes after cancellation and leaves an input handler subscribed merits a minimal lifecycle regression here. The animation for a particular victory screen stays in the consumer.
-- Prefer fixes that unblock real projects or protect existing integrations. Defer speculative systems, generalized inspectors and dependency churn without a concrete benefit. Describe the expected improvement in the consuming project and distinguish package validation from consumer verification.
+- Describe the editor or runtime task and what becomes simpler. For example, a reusable scene transition can cancel pending loads and detach input handlers. A particular victory animation stays in the game.
+- Share engine lifecycle behavior, adapters and authoring tools. Keep portable rules in the C# framework and game-specific content, art and interactions in the game. Expose only options with a clear use.
+- Consider setup effort in a fresh project, maintenance, serialized compatibility and package updates. Use a minimal Unity example to exercise new behavior. Distinguish expected future reuse from tested integrations and preserve the existing validation and release procedures.
