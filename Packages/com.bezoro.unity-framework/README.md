@@ -2,6 +2,8 @@
 
 Unity runtime utilities and native editor tools, distributed as `com.bezoro.unity-framework`. This directory is the UPM package root. The enclosing repository is the Unity 6000.6.3f1 project used to develop and test this embedded package.
 
+Use the components and tools that simplify your project's workflows. Keep portable rules in the C# dependency and supply game-specific assets and interactions from your project. Before upgrading, review the migration notes below and check existing scenes and prefabs for retained references.
+
 ## Framework dependency
 
 Version `0.4.2` uses `com.bezoro.framework` version `0.1.0-preview.1736`. Use the published Git package at commit `68f51f8484585174bce586b9c015da483dfdbaf7` in `bezoro/csharp-framework`. The repository's `Packages/manifest.json` pins that commit and the UniTask revision. Unity imports this embedded package directly from `Packages/com.bezoro.unity-framework`.
