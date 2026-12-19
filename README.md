@@ -1,5 +1,9 @@
 # Bezoro Unity Framework
 
+This is Bezoro's reusable Unity infrastructure for current and future games. It collects runtime adapters, components and editor tools that save work across projects. Portable rules belong in the [C# framework](https://github.com/bezoro/csharp-framework). Each game owns its content and interactions.
+
+See [design principles](~Docs/DESIGN_PRINCIPLES.md) for scope, module maturity and compatibility decisions.
+
 This repository is a Unity 6000.6.3f1 project. Add the repository root to Unity Hub, or open it with the exact Editor recorded in `ProjectSettings/ProjectVersion.txt`.
 
 ```text

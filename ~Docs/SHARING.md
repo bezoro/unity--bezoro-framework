@@ -2,6 +2,8 @@
 
 This repository root is the Unity project. Its current utility source is the embedded `com.bezoro.unity-framework` UPM package at `Packages/com.bezoro.unity-framework`. The root project resolves the pure C# Framework through Package Manager. Consumer projects install published revisions independently; this repository does not modify their installations. Source and test trees retain their Unity `.meta` files and assembly names.
 
+Before sharing a utility, check the [design principles](DESIGN_PRINCIPLES.md). Try separating the portable calculation, the Unity lifecycle or editor work, and the game's content. Share the Unity portion here. For example, a tool may normalize a selected audio folder while each game supplies the clips and folder path.
+
 Edit the embedded package in this repository directly. Consumers install a published revision using the Git URL subpath `?path=Packages/com.bezoro.unity-framework`, or choose that directory's `package.json` for a disk installation. Independent clones share committed changes through normal Git operations. A consumer's immutable PackageCache is not an editable source checkout.
 
 Commit and publish utility changes here before publishing a consuming project's dependency update. A framework commit or push does not update a consumer automatically. The root Unity project layout replaces the old whole-repository Assets installation; a legacy consumer must remove that installation and migrate to UPM deliberately. Do not install both source copies. Do not update a game's manifest, lock or submodule unless the user requests it.

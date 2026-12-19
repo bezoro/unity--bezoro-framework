@@ -13,7 +13,7 @@ Commit and push only when explicitly authorized. Publish the framework revision 
 Adapted from [Canvas Auto Framing PR 24](https://github.com/bezoro/unity--canvas-auto-framing/pull/24), instruction source `be5577f066cb77cbbe327319fda044f2f29e9081`, and [Framework AGENTS.md](https://github.com/bezoro/framework/blob/e728f39595fe381d209cbfc62acf5d6293e0093f/AGENTS.md). The rules below apply to this package; that product's framing, Help, preset and screenshot matrices and the other repository's .NET build commands do not.
 
 - Prefer readable APIs and native Unity workflows with explicit ownership, lifecycle, side effects and failure behavior. Keep implementations cohesive and dependencies justified; convenience must not introduce unnecessary polling, allocations or mandatory services.
-- Accept incompatible changes when they improve the design. Document migrations and use Conventional Commits with `!` or a `BREAKING CHANGE` footer, with Semantic Versioning for releases. `Packages/com.bezoro.unity-framework/package.json` owns this package's version; the upstream Framework retains its separate version resolver.
+- Check the affected module's documented maturity. For incompatible changes, explain the benefit, migration cost and impact on serialized consumers. Stable modules require a clear benefit that outweighs that cost. Document migrations and use Conventional Commits with `!` or a `BREAKING CHANGE` footer, with Semantic Versioning for releases. `Packages/com.bezoro.unity-framework/package.json` owns this package's version; the upstream Framework retains its separate version resolver.
 - Qualify Unity types that collide with package namespaces, such as `UnityEngine.Application`. Use the project NUnit API for collection assertions. A syntax-only parse cannot catch namespace or overload errors.
 - For hierarchy-cache changes, distinguish transient Editor references from stale consumer serialization. Prove native prefab reload and unchanged-cache stability without clearing dirty flags or muting callbacks. Preserve public/runtime snapshot behavior; consumer migration needs its own evidence.
 - Keep PR descriptions in English, starting with the concrete behavior and followed by `## Changes` and `## Verification`. Separate passed, failed and pending checks. Require a completed clean Codex review of the final head before integrating reviewed changes.
@@ -34,6 +34,8 @@ Adapted from [Canvas Auto Framing PR 24](https://github.com/bezoro/unity--canvas
 - Do not cache licenses, preferences, reports or user homes. This initial validation uses a cold Library and retains source identity and sanitized native evidence for three days. Do not publish a release or claim native acceptance without the matching reports and confirmed return.
 
 ## Choosing shared Unity work
+
+Before expanding the framework, check the [design principles](~Docs/DESIGN_PRINCIPLES.md). Identify the recurring or planned use, inspect existing modules for overlap and choose the owner (portable C#, Unity or game). Show the smallest useful API and how to validate it. Avoid unrelated refactors and mandatory dependencies for optional behavior.
 
 This package is a reusable foundation for future Unity games. A workflow the maintainer expects to use again can justify building a utility before any current game needs it. A second consumer, an existing bug or external demand is optional.
 
