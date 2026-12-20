@@ -63,7 +63,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          lfs: true
+          lfs: false
+      - uses: bezoro/github-actions/checkout-lfs@db1507fdb32088e05548e0f68d59df1269c7b6e2
       - name: Check runner safeguards before activation
         timeout-minutes: 2
         run: |
